@@ -1,0 +1,15 @@
+{
+  "kernel_execution": true,
+  "talkpipe_pipeline": true,
+  "executed_code_cells": 3,
+  "records": [
+    {
+      "text": "Human: Review the draft."
+    },
+    {
+      "text": "Reviewer: Verify the figures."
+    }
+  ],
+  "cell_id": "talkpipe-result",
+  "executed_sha256": "76218a1799fb58ff90f8cdc67f403bc75d13c486a3f8b751466b93c2dfc523b8"
+}
