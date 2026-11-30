@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- Isolated TPVM v1 experiment under `experiments/chatterlang-vm` (not
+  integrated into TalkPipe). It compiles a `range` plus explicit `scale`
+  subset through the native ChatterLang AST, and runs that bytecode on
+  separate Python and Java 21 interpreters. Differential tests compare
+  native TalkPipe, the Python VM, and the Java VM, including deterministic
+  random programs and corrupted bytecode (seed 20261112). The Python suite
+  still owns those VM comparisons: 39 tests (33 VM tests and 6 Maven
+  source-contract tests), 0 failures, 0 errors. Maven 4.0.0-rc-7 preview
+  (not GA, not production-safe) parent `chatterlang-vm-parent`
+  auto-discovers two child POMs and builds the Java VM (`tpvm`) and a
+  separate reusable `tpvm-maven-plugin` in one reactor. The plugin is
+  designed against the classic Maven Plugin API 3.9.9 for Maven 3.9+
+  compatibility, and has only been run under Maven 4.0.0-rc-7; Maven 3
+  execution remains unverified. `validate` is bound to the validate phase
+  and scans sorted `.tpvm` files. `run` is explicit via `-Dtpvm.program`
+  and an optional output file. Both goals operate on already compiled
+  bytecode and do not compile ChatterLang source. There is no custom
+  packaging, no lifecycle extension, and no Java tests under Maven. After
+  `maven-install-plugin` 3.2.0 was pinned and the consumer POM set
+  `root="true"`, orchestrator re-ran parent `clean verify` and `install`
+  warning-free (parent + `tpvm` + `tpvm-maven-plugin`). Separate consumer
+  `validate` succeeded warning-free (1 file). Explicit `tpvm:run` wrote
+  exactly `[0,2,4,6,8]`. A temporary malformed `invalid.tpvm` made consumer
+  `validate` fail nonzero with `Invalid TPVM bytecode invalid.tpvm:
+  malformed header`; the temporary file was removed. All four POM files
+  parse. No TalkPipe pipeline component or plugin execution, and no
+  arbitrary ChatterLang pipeline execution. No networking or
+  untrusted-process isolation is provided. The JVM is not a sandbox.
 - `serverag` now keeps one RAG pipeline per browser session instead of
   rebuilding it on every request. Rebuilding reconnected to the database and
   replaced the LLM adapter each time, so the multi-turn conversation memory
