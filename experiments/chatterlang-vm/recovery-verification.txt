@@ -1,0 +1,53 @@
+test_bad_magic (test_bytecode.BytecodeTests.test_bad_magic) ... ok
+test_bad_version (test_bytecode.BytecodeTests.test_bad_version) ... ok
+test_bounds (test_bytecode.BytecodeTests.test_bounds) ... ok
+test_count_does_not_match_body_is_truncated_or_trailing (test_bytecode.BytecodeTests.test_count_does_not_match_body_is_truncated_or_trailing) ... ok
+test_deterministic_roundtrip_and_canonical_bytes (test_bytecode.BytecodeTests.test_deterministic_roundtrip_and_canonical_bytes) ... ok
+test_instruction_count_overflow (test_bytecode.BytecodeTests.test_instruction_count_overflow) ... ok
+test_invalid_arity_and_types (test_bytecode.BytecodeTests.test_invalid_arity_and_types) ... ok
+test_order_duplicate_and_missing (test_bytecode.BytecodeTests.test_order_duplicate_and_missing) ... ok
+test_overflow_and_bool_rejected (test_bytecode.BytecodeTests.test_overflow_and_bool_rejected) ... ok
+test_scale_star_including_zero_scales (test_bytecode.BytecodeTests.test_scale_star_including_zero_scales) ... ok
+test_trailing_garbage (test_bytecode.BytecodeTests.test_trailing_garbage) ... ok
+test_truncated (test_bytecode.BytecodeTests.test_truncated) ... ok
+test_unknown_opcode (test_bytecode.BytecodeTests.test_unknown_opcode) ... ok
+test_arithmetic_overflow_rejected (test_java_vm.JavaVmTests.test_arithmetic_overflow_rejected) ... ok
+test_bad_opcode_rejected (test_java_vm.JavaVmTests.test_bad_opcode_rejected) ... ok
+test_bad_version_rejected (test_java_vm.JavaVmTests.test_bad_version_rejected) ... ok
+test_corrupted_fixture_python_and_java_agree (test_java_vm.JavaVmTests.test_corrupted_fixture_python_and_java_agree)
+75 mutations of the reference fixture. A still-valid blob may be accepted. ... ok
+test_corrupted_header_rejected (test_java_vm.JavaVmTests.test_corrupted_header_rejected) ... ok
+test_fixture_matches_native_python_and_java (test_java_vm.JavaVmTests.test_fixture_matches_native_python_and_java) ... ok
+test_invalid_order_rejected (test_java_vm.JavaVmTests.test_invalid_order_rejected) ... ok
+test_multiple_scale_matches_native_python_and_java (test_java_vm.JavaVmTests.test_multiple_scale_matches_native_python_and_java) ... ok
+test_random_valid_programs_match_native_python_and_java (test_java_vm.JavaVmTests.test_random_valid_programs_match_native_python_and_java)
+30 small RANGE/SCALE programs, seed 20261112. One shared JVM class. ... ok
+test_trailing_garbage_rejected (test_java_vm.JavaVmTests.test_trailing_garbage_rejected) ... ok
+test_truncated_rejected (test_java_vm.JavaVmTests.test_truncated_rejected) ... ok
+test_zero_scales_match_native_python_and_java (test_java_vm.JavaVmTests.test_zero_scales_match_native_python_and_java) ... ok
+test_consumer_fixture_bytes_match_real_compiler (test_maven_plugin.MavenPluginSourceTests.test_consumer_fixture_bytes_match_real_compiler) ... ok
+test_consumer_fixture_is_own_root_and_parent_pins_install (test_maven_plugin.MavenPluginSourceTests.test_consumer_fixture_is_own_root_and_parent_pins_install) ... ok
+test_java_module_inherits_parent (test_maven_plugin.MavenPluginSourceTests.test_java_module_inherits_parent) ... ok
+test_mojo_sources_declare_validate_and_run (test_maven_plugin.MavenPluginSourceTests.test_mojo_sources_declare_validate_and_run) ... ok
+test_parent_discovers_children_without_a_module_list (test_maven_plugin.MavenPluginSourceTests.test_parent_discovers_children_without_a_module_list) ... ok
+test_plugin_pom_uses_classic_plugin_api (test_maven_plugin.MavenPluginSourceTests.test_plugin_pom_uses_classic_plugin_api) ... ok
+test_bytecode_is_deterministic (test_vm_compiler.CompilerVmTests.test_bytecode_is_deterministic) ... ok
+test_cli_json (test_vm_compiler.CompilerVmTests.test_cli_json) ... ok
+test_fixture_matches_native_and_parser_ast (test_vm_compiler.CompilerVmTests.test_fixture_matches_native_and_parser_ast) ... ok
+test_malformed_bytecode (test_vm_compiler.CompilerVmTests.test_malformed_bytecode) ... ok
+test_multiple_scale_matches_native (test_vm_compiler.CompilerVmTests.test_multiple_scale_matches_native) ... ok
+test_overflow_rejected (test_vm_compiler.CompilerVmTests.test_overflow_rejected) ... ok
+test_unsupported_constructs (test_vm_compiler.CompilerVmTests.test_unsupported_constructs) ... ok
+test_zero_scales (test_vm_compiler.CompilerVmTests.test_zero_scales) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 7.652s
+
+OK
+
+Maven offline clean verify: BUILD SUCCESS
+Maven offline install: BUILD SUCCESS
+Consumer validate: BUILD SUCCESS (1 file)
+Consumer explicit run: [0,2,4,6,8]
+Invalid fixture: BUILD FAILURE (bad magic)
+Ruff lint/format and mypy: executable unavailable

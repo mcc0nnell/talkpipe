@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 https://maven.apache.org/xsd/maven-4.1.0.xsd">
+  <modelVersion>4.1.0</modelVersion>
+
+  <parent>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>tpvm-maven-plugin</artifactId>
+  <packaging>maven-plugin</packaging>
+  <name>tpvm-maven-plugin</name>
+  <description>Maven plugin that validates and runs already-compiled TPVM bytecode. It does not compile ChatterLang source. Built against the classic Maven 3.9.9 plugin API so the same plugin runs on Maven 4 and on Maven 3.9+.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.talkpipe</groupId>
+      <artifactId>tpvm</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-plugin-api</artifactId>
+      <version>3.9.9</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven.plugin-tools</groupId>
+      <artifactId>maven-plugin-annotations</artifactId>
+      <version>3.16.0</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-plugin-plugin</artifactId>
+        <version>3.16.0</version>
+        <configuration>
+          <goalPrefix>tpvm</goalPrefix>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
